@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gift Cases & Upgrade</title>
+  <title>StarLightUp — Cases & Upgrade</title>
   <script src="https://telegram.org"></script>
   <style>
     :root {
@@ -20,15 +20,19 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(11,14,20,0.9); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); border-bottom: 1px solid #1e2636; }
-    .user-info { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-    .avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #818cf8); display: flex; align-items: center; justify-content: center; font-weight: bold; }
-    .balance-pill { display: flex; align-items: center; gap: 8px; background: var(--card); padding: 6px 10px; border-radius: 20px; border: 1px solid #283347; font-weight: 700; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(11,14,20,0.95); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); border-bottom: 1px solid #1e2636; }
+    .user-info { display: flex; align-items: center; gap: 10px; font-weight: 600; max-width: 55%; }
+    .avatar { width: 38px; height: 38px; min-width: 38px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #818cf8); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; overflow: hidden; border: 1px solid #38bdf855; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .user-meta { display: flex; flex-direction: column; overflow: hidden; }
+    .user-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-tag { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .balance-pill { display: flex; align-items: center; gap: 8px; background: var(--card); padding: 6px 10px; border-radius: 20px; border: 1px solid #283347; font-weight: 700; font-size: 13px; }
     .plus-btn { background: var(--accent); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
     .container { padding: 16px; max-width: 500px; margin: 0 auto; }
     .mode-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
-    .mode-card { background: linear-gradient(160deg, #1a2436, #111722); border: 1px solid #2a3750; border-radius: 20px; padding: 24px 14px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .mode-card { background: linear-gradient(160deg, #1a2436, #111722); border: 1px solid #2a3750; border-radius: 20px; padding: 26px 14px; text-align: center; cursor: pointer; transition: 0.2s; }
     .mode-card:active { transform: scale(0.97); }
     .mode-card.upgrade-mode { background: linear-gradient(160deg, #0c2d48, #0f172a); border-color: #38bdf8; }
     .mode-icon { font-size: 46px; margin-bottom: 10px; display: block; }
@@ -43,9 +47,13 @@
     .case-card.opened { opacity: 0.5; pointer-events: none; }
     .case-emoji { font-size: 40px; margin-bottom: 8px; display: block; }
     .case-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
-    .price-tag { display: inline-block; background: var(--card-light); padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #38bdf8; }
+    .price-tag { display: inline-block; background: var(--card-light); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #38bdf8; }
     .progress-bar { height: 6px; background: #263042; border-radius: 4px; overflow: hidden; margin-top: 8px; }
     .progress-fill { height: 100%; background: #f59e0b; }
+
+    .profile-hero { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid #242e42; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .profile-avatar-lg { width: 62px; height: 62px; min-width: 62px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #818cf8); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; overflow: hidden; border: 2px solid #38bdf8; }
+    .profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Upgrade Ice Theme */
     .upgrade-screen { background: radial-gradient(circle at top, #0c4a6e 0%, #0b0e14 65%); border-radius: 20px; padding: 16px; border: 1px solid #0284c755; }
@@ -57,8 +65,8 @@
     .chance-lbl { font-size: 11px; color: #bae6fd; }
     .mult-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
     .mult-btn { background: #0c4a6e; border: 1px solid #38bdf866; color: #fff; padding: 8px 4px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
-    .mult-btn.active { background: #0284c7; border-color: #fff; }
     .btn { width: 100%; padding: 13px; border-radius: 14px; border: none; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 8px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-ice { background: linear-gradient(90deg, #0284c7, #38bdf8); color: #fff; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-outline { background: transparent; border: 1px solid #334155; color: #fff; }
@@ -81,11 +89,14 @@
 
 <div class="header">
   <div class="user-info">
-    <div class="avatar" id="uAvatar">U</div>
-    <span id="uName">Player</span>
+    <div class="avatar" id="uAvatar">P</div>
+    <div class="user-meta">
+      <span class="user-name" id="uName">Player</span>
+      <span class="user-tag" id="uTag">Telegram Profile</span>
+    </div>
   </div>
   <div class="balance-pill">
-    <span>💎 <span id="balText">50.00</span> GRAM</span>
+    <span>💎 <span id="balText">0.00</span> GRAM</span>
     <button class="plus-btn" onclick="openDeposit()">+</button>
   </div>
 </div>
@@ -98,52 +109,67 @@
   <button class="nav-item" onclick="setTab('profile')"><span>👤</span>Профиль</button>
 </div>
 
-<!-- Модальное окно -->
 <div class="modal" id="modal">
   <div class="modal-box" id="modalBody"></div>
 </div>
 
 <script>
-const tg = window.Telegram?.WebApp;
-if (tg) { tg.expand(); tg.ready(); }
-
-const user = tg?.initDataUnsafe?.user;
-if (user) {
-  document.getElementById('uName').innerText = user.first_name || 'Player';
-  document.getElementById('uAvatar').innerText = (user.first_name || 'U')[0].toUpperCase();
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) {
+  tg.expand();
+  tg.ready();
 }
 
-// База всех NFT подарков
-const NFTS = [
-  { id: 'heart_locket', name: 'Heart Locket', price: 1859.06, icon: '💖', isNft: true },
-  { id: 'loot_bag', name: 'Loot Bag', price: 802.3, icon: '🎒', isNft: true },
-  { id: 'mighty_arm', name: 'Mighty Arm', price: 418.5, icon: '💪', isNft: true },
-  { id: 'perfume', name: 'Perfume Bottle', price: 114.15, icon: '🧴', isNft: true },
-  { id: 'kissed_frog', name: 'Kissed Frog', price: 93.89, icon: '🐸', isNft: true },
-  { id: 'neko_helmet', name: 'Neko Helmet', price: 62.24, icon: '🐱', isNft: true },
-  { id: 'diamond_ring', name: 'Diamond Ring', price: 59.9, icon: '💍', isNft: true },
-  { id: 'toy_bear', name: 'Toy Bear', price: 51.05, icon: '🧸', isNft: true },
-  { id: 'eternal_rose', name: 'Eternal Rose', price: 49.69, icon: '🌹', isNft: true },
-  { id: 'bling_binky', name: 'Bling Binky', price: 47.8, icon: '👶', isNft: true },
-  { id: 'cupid_charm', name: 'Cupid Charm', price: 39.13, icon: '💘', isNft: true },
-  { id: 'love_potion', name: 'Love Potion', price: 28.23, icon: '🧪', isNft: true },
-  { id: 'ionic_dryer', name: 'Ionic Dryer', price: 27.39, icon: '💇‍♀️', isNft: true },
-  { id: 'love_candle', name: 'Love Candle', price: 25.91, icon: '🕯️', isNft: true },
-  { id: 'jelly_bunny', name: 'Jelly Bunny', price: 24.7, icon: '🐰', isNft: true },
-  { id: 'valentine_box', name: 'Valentine Box', price: 23.64, icon: '💝', isNft: true },
-  { id: 'berry_box', name: 'Berry Box', price: 18.5, icon: '🍓', isNft: true },
-  { id: 'snoop_dogg', name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true },
-  { id: 'instant_ramen', name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
-];
+const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+const USER_ID = tgUser && tgUser.id ? String(tgUser.id) : 'local_player';
+const FULL_NAME = tgUser
+  ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Player'
+  : 'Player';
+const USERNAME_TEXT = tgUser && tgUser.username ? '@' + tgUser.username : (tgUser ? 'ID: ' + tgUser.id : 'Гость');
+const PHOTO_URL = tgUser && tgUser.photo_url ? tgUser.photo_url : '';
 
+function renderAvatarHtml(sizeClass) {
+  const initial = (FULL_NAME[0] || 'P').toUpperCase();
+  if (PHOTO_URL) {
+    return `<img src="${PHOTO_URL}" alt="avatar" onerror="this.parentElement.innerText='${initial}'" />`;
+  }
+  return initial;
+}
+
+document.getElementById('uName').innerText = FULL_NAME;
+document.getElementById('uTag').innerText = USERNAME_TEXT;
+document.getElementById('uAvatar').innerHTML = renderAvatarHtml();
+
+const STORAGE_KEY = 'starlightup_save_v2_' + USER_ID;
+const DAILY_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+const NFTS = [
+{ id: 'heart_locket', name: 'Heart Locket', price: 1859.06, icon: '💖', isNft: true },
+{ id: 'loot_bag', name: 'Loot Bag', price: 802.3, icon: '🎒', isNft: true },
+{ id: 'mighty_arm', name: 'Mighty Arm', price: 418.5, icon: '💪', isNft: true },
+{ id: 'perfume', name: 'Perfume Bottle', price: 114.15, icon: '🧴', isNft: true },
+{ id: 'kissed_frog', name: 'Kissed Frog', price: 93.89, icon: '🐸', isNft: true },
+{ id: 'neko_helmet', name: 'Neko Helmet', price: 62.24, icon: '🐱', isNft: true },
+{ id: 'diamond_ring', name: 'Diamond Ring', price: 59.9, icon: '💍', isNft: true },
+{ id: 'toy_bear', name: 'Toy Bear', price: 51.05, icon: '🧸', isNft: true },
+{ id: 'eternal_rose', name: 'Eternal Rose', price: 49.69, icon: '🌹', isNft: true },
+{ id: 'bling_binky', name: 'Bling Binky', price: 47.8, icon: '👶', isNft: true },
+{ id: 'cupid_charm', name: 'Cupid Charm', price: 39.13, icon: '💘', isNft: true },
+{ id: 'love_potion', name: 'Love Potion', price: 28.23, icon: '🧪', isNft: true },
+{ id: 'ionic_dryer', name: 'Ionic Dryer', price: 27.39, icon: '💇‍♀️', isNft: true },
+{ id: 'love_candle', name: 'Love Candle', price: 25.91, icon: '🕯️', isNft: true },
+{ id: 'jelly_bunny', name: 'Jelly Bunny', price: 24.7, icon: '🐰', isNft: true },
+{ id: 'valentine_box', name: 'Valentine Box', price: 23.64, icon: '💝', isNft: true },
+{ id: 'berry_box', name: 'Berry Box', price: 18.5, icon: '🍓', isNft: true },
+{ id: 'snoop_dogg', name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true },
+{ id: 'instant_ramen', name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
+];
 const CASES = [
-  // Ежедневный
-  { id: 'daily', cat: 'daily', name: 'Ежедневный', price: 0, icon: '🎁', items: [
-    { name: '1 GRAM', price: 1, icon: '💎', isNft: false },
-    { name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
-    { name: 'Мишка TG', price: 1.5, icon: '🧸', isNft: false }
-  ]},
-  // Бонусные
+{ id: 'daily', cat: 'daily', name: 'Ежедневный', price: 0, icon: '🎁', items: [
+{ name: '1 GRAM', price: 1, icon: '💎', isNft: false },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
+{ name: 'Мишка TG', price: 1.5, icon: '🧸', isNft: false }
+]},
 { id: 'dep5', cat: 'bonus', reqDep: 5, name: 'Депозит 5 GRAM', icon: '🧰', items: [
 { name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
 { name: '5 GRAM', price: 5.0, icon: '💎', isNft: false }
@@ -166,7 +192,6 @@ const CASES = [
 { name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
 { name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true }
 ]},
-// Новые кейсы
 { id: 'dubai', cat: 'new', name: 'DUBAI', price: 99.9, icon: '🏙️', items: [
 { name: 'Heart Locket', price: 1859.06, icon: '💖', isNft: true },
 { name: 'Loot Bag', price: 802.3, icon: '🎒', isNft: true },
@@ -208,29 +233,81 @@ const CASES = [
 { name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true },
 { name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
 ]},
-// Базовые кейсы
 { id: 'starter', cat: 'base', name: 'Стартовый', price: 5, icon: '📦', items: [
 { name: 'Jelly Bunny', price: 24.7, icon: '🐰', isNft: true },
 { name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
 { name: '3 GRAM', price: 3.0, icon: '💎', isNft: false }
 ]}
 ];
-let state = {
-tab: 'play',
-playView: 'menu', // menu | cases | upgrade
-balance: 50.0,
+function loadSavedData() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) return JSON.parse(raw);
+} catch (e) {}
+return {
+balance: 0.0,
 totalDeposited: 0,
 openedBonus: {},
 promoActive: false,
-inventory: [
-{ uid: 1, name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
-{ uid: 2, name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true }
-],
+dailyNextAt: 0,
+inventory: []
+};
+}
+const saved = loadSavedData();
+let state = {
+tab: 'play',
+playView: 'menu',
+balance: typeof saved.balance === 'number' ? saved.balance : 0.0,
+totalDeposited: typeof saved.totalDeposited === 'number' ? saved.totalDeposited : 0,
+openedBonus: saved.openedBonus || {},
+promoActive: !!saved.promoActive,
+dailyNextAt: typeof saved.dailyNextAt === 'number' ? saved.dailyNextAt : 0,
+inventory: Array.isArray(saved.inventory) ? saved.inventory : [],
 selectedUids: [],
 targetNft: NFTS.find(x => x.name === 'Diamond Ring'),
 wheelAngle: 0,
-spinning: false
+spinning: false,
+activeModalCaseId: null
 };
+function saveState() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify({
+balance: state.balance,
+totalDeposited: state.totalDeposited,
+openedBonus: state.openedBonus,
+promoActive: state.promoActive,
+dailyNextAt: state.dailyNextAt,
+inventory: state.inventory
+}));
+} catch (e) {}
+}
+function getDailyRemainingMs() {
+return Math.max(0, state.dailyNextAt - Date.now());
+}
+function formatTimeLeft(ms) {
+const totalSec = Math.ceil(ms / 1000);
+const h = Math.floor(totalSec / 3600);
+const m = Math.floor((totalSec % 3600) / 60);
+const s = totalSec % 60;
+return ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')};
+}
+setInterval(() => {
+const rem = getDailyRemainingMs();
+const cardBadge = document.getElementById('dailyTimerCard');
+if (cardBadge) {
+cardBadge.innerText = rem > 0 ? '⏳ ' + formatTimeLeft(rem) : 'Бесплатно';
+}
+const modalBtn = document.getElementById('dailyModalBtn');
+if (modalBtn && state.activeModalCaseId === 'daily') {
+if (rem > 0) {
+modalBtn.disabled = true;
+modalBtn.innerText = Доступно через ${formatTimeLeft(rem)};
+} else {
+modalBtn.disabled = false;
+modalBtn.innerText = 'Открыть за Бесплатно';
+}
+}
+}, 1000);
 function notify(msg) {
 const t = document.getElementById('toast');
 t.innerText = msg;
@@ -255,6 +332,12 @@ const app = document.getElementById('app');
 if (state.tab === 'profile') {
 app.innerHTML = `
 
+${renderAvatarHtml()}
+
+${FULL_NAME}
+${USERNAME_TEXT}
+Синхронизировано с Telegram
+
 Игровой баланс
 💎 ${state.balance.toFixed(2)} GRAM
 Всего пополнено: ${state.totalDeposited.toFixed(2)} GRAM
@@ -268,7 +351,6 @@ ${state.inventory.length === 0 ? 'Инвентарь пуст' : state.inventory
 `;
 return;
 }
-// Главный экран: выбор режима
 if (state.playView === 'menu') {
 app.innerHTML = `
 
@@ -287,19 +369,22 @@ app.innerHTML = `
 `;
 return;
 }
-// Экран Кейсов
 if (state.playView === 'cases') {
 const daily = CASES.filter(c => c.cat === 'daily');
 const bonus = CASES.filter(c => c.cat === 'bonus');
 const news = CASES.filter(c => c.cat === 'new');
 const base = CASES.filter(c => c.cat === 'base');
 const renderCaseCard = (c) => {
+if (c.cat === 'daily') {
+const rem = getDailyRemainingMs();
+return <div class="case-card" onclick="openCaseModal('${c.id}')"> <span class="case-emoji">${c.icon}</span> <div class="case-name">${c.name}</div> <div class="price-tag" id="dailyTimerCard">${rem > 0 ? '⏳ ' + formatTimeLeft(rem) : 'Бесплатно'}</div> </div>;
+}
 if (c.cat === 'bonus') {
 const opened = !!state.openedBonus[c.id];
 const pct = Math.min(100, (state.totalDeposited / c.reqDep) * 100);
 return <div class="case-card bonus ${opened ? 'opened' : ''}" onclick="openCaseModal('${c.id}')"> <span class="case-emoji">${c.icon}</span> <div class="case-name">${c.name}</div> <div class="price-tag">${opened ? 'Открыто' : (pct >= 100 ? 'Доступно!' :${state.totalDeposited}/${c.reqDep} GRAM)}</div> <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div> </div> ;
 }
-return <div class="case-card" onclick="openCaseModal('${c.id}')"> <span class="case-emoji">${c.icon}</span> <div class="case-name">${c.name}</div> <div class="price-tag">${c.price === 0 ? 'Бесплатно' : c.price + ' GRAM'}</div> </div>;
+return <div class="case-card" onclick="openCaseModal('${c.id}')"> <span class="case-emoji">${c.icon}</span> <div class="case-name">${c.name}</div> <div class="price-tag">${c.price} GRAM</div> </div>;
 };
 app.innerHTML = `
 ← Назад в меню
@@ -314,12 +399,11 @@ ${base.map(renderCaseCard).join('')}
 `;
 return;
 }
-// Экран Апгрейда (Голубой + Ёлочка)
 if (state.playView === 'upgrade') {
 const nftInv = state.inventory.filter(i => i.isNft);
 const betSum = state.inventory.filter(i => state.selectedUids.includes(i.uid)).reduce((s, i) => s + i.price, 0);
 const targetPrice = state.targetNft ? state.targetNft.price : 0;
-let chance = betSum > 0 && targetPrice > betSum ? Math.min(85, Math.max(1, (betSum / targetPrice) * 85)) : 0;
+const chance = betSum > 0 && targetPrice > betSum ? Math.min(85, Math.max(1, (betSum / targetPrice) * 85)) : 0;
 app.innerHTML = `
 ← Назад в меню
 
@@ -331,7 +415,7 @@ ${chance.toFixed(1)}%
 ${chance >= 50 ? 'Высокий шанс' : (chance > 0 ? 'Шанс апгрейда' : 'Выберите NFT')}
 
 
-Ставка NFT: ${betSum.toFixed(2)} GRAM
+Ставка: ${betSum.toFixed(2)} GRAM
 Цель: ${state.targetNft ? state.targetNft.icon + ' ' + state.targetNft.name + ' (' + state.targetNft.price + ')' : 'Не выбрана'}
 2x
 5x
@@ -412,13 +496,22 @@ notify(🎉 Успех! Вы получили ${state.targetNft.name}!);
 } else {
 notify('❄️ Не повезло! Попробуйте ещё раз.');
 }
+saveState();
 render();
 }, 3600);
 }
 function openCaseModal(caseId) {
 const c = CASES.find(x => x.id === caseId);
-let btnHtml = <button class="btn btn-primary" onclick="rollCase('${c.id}')">Открыть за ${c.price === 0 ? 'Бесплатно' : c.price + ' GRAM'}</button>;
-if (c.cat === 'bonus') {
+state.activeModalCaseId = caseId;
+let btnHtml = <button class="btn btn-primary" onclick="rollCase('${c.id}')">Открыть за ${c.price} GRAM</button>;
+if (c.cat === 'daily') {
+const rem = getDailyRemainingMs();
+if (rem > 0) {
+btnHtml = <button id="dailyModalBtn" class="btn btn-primary" disabled>Доступно через ${formatTimeLeft(rem)}</button>;
+} else {
+btnHtml = <button id="dailyModalBtn" class="btn btn-primary" onclick="rollCase('daily')">Открыть за Бесплатно</button>;
+}
+} else if (c.cat === 'bonus') {
 if (state.openedBonus[c.id]) btnHtml = <button class="btn btn-outline" disabled>Уже открыт</button>;
 else if (state.totalDeposited < c.reqDep) btnHtml = <button class="btn btn-outline" disabled>Нужно депозитов: ${c.reqDep} GRAM (у вас ${state.totalDeposited})</button>;
 else btnHtml = <button class="btn btn-primary" onclick="rollCase('${c.id}')">Открыть бонусный кейс</button>;
@@ -433,7 +526,10 @@ ${it.price} GRAM
 }
 function rollCase(caseId) {
 const c = CASES.find(x => x.id === caseId);
-if (c.cat === 'bonus') {
+if (c.cat === 'daily') {
+if (getDailyRemainingMs() > 0) return notify('Ежедневный кейс ещё на перезарядке!');
+state.dailyNextAt = Date.now() + DAILY_COOLDOWN_MS;
+} else if (c.cat === 'bonus') {
 if (state.openedBonus[c.id] || state.totalDeposited < c.reqDep) return;
 state.openedBonus[c.id] = true;
 } else {
@@ -446,6 +542,8 @@ state.balance += prize.price;
 } else {
 state.inventory.unshift({ uid: Date.now(), ...prize });
 }
+saveState();
+state.activeModalCaseId = null;
 showModal(<div style="text-align:center; padding:10px 0;"> <div style="font-size:14px; color:#38bdf8; font-weight:800;">ВЫ ВЫИГРАЛИ!</div> <div style="font-size:64px; margin:12px 0;">${prize.icon}</div> <h3>${prize.name}</h3> <div class="price-tag" style="margin:8px 0;">${prize.price} GRAM</div> ${prize.isNft ?Вывести NFT: ''} <button class="btn btn-outline" onclick="closeModal(); render();">Забрать</button> </div>);
 render();
 }
@@ -457,11 +555,13 @@ const idx = state.inventory.findIndex(i => i.uid === uid);
 if (idx > -1) {
 state.balance += state.inventory[idx].price;
 state.inventory.splice(idx, 1);
+saveState();
 notify('Подарок продан за GRAM!');
 render();
 }
 }
 function openDeposit() {
+state.activeModalCaseId = null;
 showModal(`
 Пополнение баланса (до 1000 GRAM)
 Способы: CryptoBot, Telegram Stars, GRAM
@@ -491,6 +591,7 @@ state.promoActive = false;
 st.style.color = '#ef4444';
 st.innerText = 'Такого промокода не существует';
 }
+saveState();
 }
 function processDeposit(method) {
 let val = parseFloat(document.getElementById('depAmount').value);
@@ -500,6 +601,7 @@ const bonus = state.promoActive ? val * 0.15 : 0;
 const totalAdd = val + bonus;
 state.balance += totalAdd;
 state.totalDeposited += val;
+saveState();
 closeModal();
 render();
 notify(Пополнено через ${method}: +${totalAdd.toFixed(2)} GRAM${bonus > 0 ? ' (с бонусом +15%)' : ''});
@@ -509,6 +611,7 @@ document.getElementById('modalBody').innerHTML = html;
 document.getElementById('modal').classList.add('open');
 }
 function closeModal() {
+state.activeModalCaseId = null;
 document.getElementById('modal').classList.remove('open');
 }
 render();
