@@ -141,3 +141,547 @@ const DAILY_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const NFTS = [
   { id: 'heart_locket', name: 'Heart Locket', price: 1859.06, icon: '💖', isNft: true },
   { id: 'loot_bag', name: 'Loot Bag', price: 802.3, icon: '🎒', isNft: true },
+{ id: 'mighty_arm', name: 'Mighty Arm', price: 418.5, icon: '💪', isNft: true },
+{ id: 'perfume', name: 'Perfume Bottle', price: 114.15, icon: '🧴', isNft: true },
+{ id: 'kissed_frog', name: 'Kissed Frog', price: 93.89, icon: '🐸', isNft: true },
+{ id: 'neko_helmet', name: 'Neko Helmet', price: 62.24, icon: '🐱', isNft: true },
+{ id: 'diamond_ring', name: 'Diamond Ring', price: 59.9, icon: '💍', isNft: true },
+{ id: 'toy_bear', name: 'Toy Bear', price: 51.05, icon: '🧸', isNft: true },
+{ id: 'eternal_rose', name: 'Eternal Rose', price: 49.69, icon: '🌹', isNft: true },
+{ id: 'bling_binky', name: 'Bling Binky', price: 47.8, icon: '👶', isNft: true },
+{ id: 'cupid_charm', name: 'Cupid Charm', price: 39.13, icon: '💘', isNft: true },
+{ id: 'love_potion', name: 'Love Potion', price: 28.23, icon: '🧪', isNft: true },
+{ id: 'ionic_dryer', name: 'Ionic Dryer', price: 27.39, icon: '💇‍♀️', isNft: true },
+{ id: 'love_candle', name: 'Love Candle', price: 25.91, icon: '🕯️', isNft: true },
+{ id: 'jelly_bunny', name: 'Jelly Bunny', price: 24.7, icon: '🐰', isNft: true },
+{ id: 'valentine_box', name: 'Valentine Box', price: 23.64, icon: '💝', isNft: true },
+{ id: 'berry_box', name: 'Berry Box', price: 18.5, icon: '🍓', isNft: true },
+{ id: 'snoop_dogg', name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true },
+{ id: 'instant_ramen', name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
+];
+const CASES = [
+{ id: 'daily', cat: 'daily', name: 'Ежедневный', price: 0, icon: '🎁', items: [
+{ name: '1 GRAM', price: 1, icon: '💎', isNft: false },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
+{ name: 'Мишка TG', price: 1.5, icon: '🧸', isNft: false }
+]},
+{ id: 'dep5', cat: 'bonus', reqDep: 5, name: 'Депозит 5 GRAM', icon: '🧰', items: [
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
+{ name: '5 GRAM', price: 5.0, icon: '💎', isNft: false }
+]},
+{ id: 'dep10', cat: 'bonus', reqDep: 10, name: 'Депозит 10 GRAM', icon: '🧰', items: [
+{ name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
+]},
+{ id: 'dep50', cat: 'bonus', reqDep: 50, name: 'Депозит 50 GRAM', icon: '👑', items: [
+{ name: 'Toy Bear', price: 51.05, icon: '🧸', isNft: true },
+{ name: 'Love Candle', price: 25.91, icon: '🕯️', isNft: true }
+]},
+{ id: 'dep100', cat: 'bonus', reqDep: 100, name: 'Депозит 100 GRAM', icon: '💎', items: [
+{ name: 'Loot Bag', price: 802.3, icon: '🎒', isNft: true },
+{ name: 'Mighty Arm', price: 418.5, icon: '💪', isNft: true },
+{ name: 'Neko Helmet', price: 62.24, icon: '🐱', isNft: true },
+{ name: 'Bling Binky', price: 47.8, icon: '👶', isNft: true },
+{ name: 'Love Candle', price: 25.91, icon: '🕯️', isNft: true },
+{ name: 'Jelly Bunny', price: 24.7, icon: '🐰', isNft: true },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
+{ name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true }
+]},
+{ id: 'dubai', cat: 'new', name: 'DUBAI', price: 99.9, icon: '🏙️', items: [
+{ name: 'Heart Locket', price: 1859.06, icon: '💖', isNft: true },
+{ name: 'Loot Bag', price: 802.3, icon: '🎒', isNft: true },
+{ name: 'Diamond Ring', price: 59.9, icon: '💍', isNft: true }
+]},
+{ id: 'black', cat: 'new', name: 'BLACK', price: 40, icon: '🖤', items: [
+{ name: 'Mighty Arm', price: 418.5, icon: '💪', isNft: true },
+{ name: 'Neko Helmet', price: 62.24, icon: '🐱', isNft: true },
+{ name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true }
+]},
+{ id: 'romantic', cat: 'new', name: 'Романтик', price: 20, icon: '💘', items: [
+{ name: 'Heart Locket', price: 1859.06, icon: '💖', isNft: true },
+{ name: 'Perfume Bottle', price: 114.15, icon: '🧴', isNft: true },
+{ name: 'Kissed Frog', price: 93.89, icon: '🐸', isNft: true },
+{ name: 'Neko Helmet', price: 62.24, icon: '🐱', isNft: true },
+{ name: 'Diamond Ring', price: 59.9, icon: '💍', isNft: true },
+{ name: 'Toy Bear', price: 51.05, icon: '🧸', isNft: true },
+{ name: 'Eternal Rose', price: 49.69, icon: '🌹', isNft: true },
+{ name: 'Cupid Charm', price: 39.13, icon: '💘', isNft: true },
+{ name: '35 GRAM', price: 35.0, icon: '💎', isNft: false },
+{ name: 'Love Potion', price: 28.23, icon: '🧪', isNft: true },
+{ name: 'Ionic Dryer', price: 27.39, icon: '💇‍♀️', isNft: true },
+{ name: 'Love Candle', price: 25.91, icon: '🕯️', isNft: true },
+{ name: 'Valentine Box', price: 23.64, icon: '💝', isNft: true },
+{ name: 'Berry Box', price: 18.5, icon: '🍓', isNft: true }
+]},
+{ id: 'bony', cat: 'new', name: 'Костлявый', price: 15, icon: '💀', items: [
+{ name: 'Kissed Frog', price: 93.89, icon: '🐸', isNft: true },
+{ name: 'Love Potion', price: 28.23, icon: '🧪', isNft: true },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
+]},
+{ id: 'crypto', cat: 'new', name: 'CRYPTO', price: 13.5, icon: '🚀', items: [
+{ name: 'Loot Bag', price: 802.3, icon: '🎒', isNft: true },
+{ name: '35 GRAM', price: 35.0, icon: '💎', isNft: false },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
+]},
+{ id: 'durov', cat: 'new', name: 'DUROV', price: 12, icon: '🕶️', items: [
+{ name: 'Neko Helmet', price: 62.24, icon: '🐱', isNft: true },
+{ name: 'Snoop Dogg', price: 12.0, icon: '🕶️', isNft: true },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true }
+]},
+{ id: 'starter', cat: 'base', name: 'Стартовый', price: 5, icon: '📦', items: [
+{ name: 'Jelly Bunny', price: 24.7, icon: '🐰', isNft: true },
+{ name: 'Instant Ramen', price: 6.0, icon: '🍜', isNft: true },
+{ name: '3 GRAM', price: 3.0, icon: '💎', isNft: false }
+]}
+];
+function loadSavedData() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) return JSON.parse(raw);
+} catch (e) {}
+return {
+balance: 0.0,
+totalDeposited: 0,
+openedBonus: {},
+promoActive: false,
+dailyNextAt: 0,
+inventory: []
+};
+}
+const saved = loadSavedData();
+let state = {
+tab: 'play',
+playView: 'menu',
+balance: typeof saved.balance === 'number' ? saved.balance : 0.0,
+totalDeposited: typeof saved.totalDeposited === 'number' ? saved.totalDeposited : 0,
+openedBonus: saved.openedBonus || {},
+promoActive: !!saved.promoActive,
+dailyNextAt: typeof saved.dailyNextAt === 'number' ? saved.dailyNextAt : 0,
+inventory: Array.isArray(saved.inventory) ? saved.inventory : [],
+selectedUids: [],
+targetNft: NFTS.find(function(x) { return x.name === 'Diamond Ring'; }),
+wheelAngle: 0,
+spinning: false,
+activeModalCaseId: null
+};
+function saveState() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify({
+balance: state.balance,
+totalDeposited: state.totalDeposited,
+openedBonus: state.openedBonus,
+promoActive: state.promoActive,
+dailyNextAt: state.dailyNextAt,
+inventory: state.inventory
+}));
+} catch (e) {}
+}
+function getDailyRemainingMs() {
+return Math.max(0, state.dailyNextAt - Date.now());
+}
+function formatTimeLeft(ms) {
+const totalSec = Math.ceil(ms / 1000);
+const h = Math.floor(totalSec / 3600);
+const m = Math.floor((totalSec % 3600) / 60);
+const s = totalSec % 60;
+return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+setInterval(function() {
+const rem = getDailyRemainingMs();
+const cardBadge = document.getElementById('dailyTimerCard');
+if (cardBadge) {
+cardBadge.innerText = rem > 0 ? ('⏳ ' + formatTimeLeft(rem)) : 'Бесплатно';
+}
+const modalBtn = document.getElementById('dailyModalBtn');
+if (modalBtn && state.activeModalCaseId === 'daily') {
+if (rem > 0) {
+modalBtn.disabled = true;
+modalBtn.innerText = 'Доступно через ' + formatTimeLeft(rem);
+} else {
+modalBtn.disabled = false;
+modalBtn.innerText = 'Открыть за Бесплатно';
+}
+}
+}, 1000);
+function notify(msg) {
+const t = document.getElementById('toast');
+t.innerText = msg;
+t.style.display = 'block';
+clearTimeout(window._tt);
+window._tt = setTimeout(function() { t.style.display = 'none'; }, 2600);
+}
+function updateBal() {
+document.getElementById('balText').innerText = state.balance.toFixed(2);
+}
+function setTab(tab) {
+state.tab = tab;
+if (tab === 'play') state.playView = 'menu';
+document.querySelectorAll('.nav-item').forEach(function(el, idx) {
+el.classList.toggle('active', (idx === 0 && tab === 'play') || (idx === 1 && tab === 'profile'));
+});
+render();
+}
+function render() {
+updateBal();
+const app = document.getElementById('app');
+if (state.tab === 'profile') {
+let invHtml = 'Инвентарь пуст';
+if (state.inventory.length > 0) {
+invHtml = state.inventory.map(function(item) {
+return '' +
+'' + item.icon + '' +
+'' + item.name + '' +
+'' + item.price + ' GRAM' +
+(item.isNft ? 'Вывести' : '') +
+'Продать' +
+'';
+}).join('');
+}
+app.innerHTML =
+'' +
+'' + renderAvatarHtml() + '' +
+'' +
+'' + FULL_NAME + '' +
+'' + USERNAME_TEXT + '' +
+'Профиль синхронизирован с Telegram' +
+'' +
+'' +
+'' +
+'Игровой баланс' +
+'💎 ' + state.balance.toFixed(2) + ' GRAM' +
+'Всего пополнено: ' + state.totalDeposited.toFixed(2) + ' GRAM' +
+'Вывод недоступен' +
+'' +
+'' +
+'📜 Правила игры' +
+'Кейсы дают возможность выиграть дорогие призы при их открытии, в том числе NFT-подарки.' +
+'' +
+'🎒 Ваши подарки (' + state.inventory.length + ')' +
+'' + invHtml + '';
+return;
+}
+if (state.playView === 'menu') {
+app.innerHTML =
+'' +
+'Выберите режим' +
+'Открывайте кейсы или улучшайте NFT' +
+'' +
+'' +
+'' +
+'🎁' +
+'Кейсы' +
+'Ежедневные, бонусные и новые' +
+'' +
+'' +
+'🎄' +
+'Апгрейды' +
+'Улучшение NFT до 10x' +
+'' +
+'';
+return;
+}
+if (state.playView === 'cases') {
+function renderCaseCard(c) {
+if (c.cat === 'daily') {
+const rem = getDailyRemainingMs();
+return '' +
+'' + c.icon + '' +
+'' + c.name + '' +
+'' + (rem > 0 ? ('⏳ ' + formatTimeLeft(rem)) : 'Бесплатно') + '' +
+'';
+}
+if (c.cat === 'bonus') {
+const opened = !!state.openedBonus[c.id];
+const pct = Math.min(100, (state.totalDeposited / c.reqDep) * 100);
+const label = opened ? 'Открыто' : (pct >= 100 ? 'Доступно!' : (state.totalDeposited + '/' + c.reqDep + ' GRAM'));
+return '' +
+'' + c.icon + '' +
+'' + c.name + '' +
+'' + label + '' +
+'' +
+'';
+}
+return '' +
+'' + c.icon + '' +
+'' + c.name + '' +
+'' + c.price + ' GRAM' +
+'';
+}
+const dailyHtml = CASES.filter(function(c) { return c.cat === 'daily'; }).map(renderCaseCard).join('');
+const bonusHtml = CASES.filter(function(c) { return c.cat === 'bonus'; }).map(renderCaseCard).join('');
+const newsHtml = CASES.filter(function(c) { return c.cat === 'new'; }).map(renderCaseCard).join('');
+const baseHtml = CASES.filter(function(c) { return c.cat === 'base'; }).map(renderCaseCard).join('');
+app.innerHTML =
+'← Назад в меню' +
+'☀️ Ежедневный кейс' +
+'' + dailyHtml + '' +
+'🔥 Бонусные кейсы (1 раз за депозит)' +
+'' + bonusHtml + '' +
+'✨ Новые кейсы NEW' +
+'' + newsHtml + '' +
+'📦 Классические кейсы' +
+'' + baseHtml + '';
+return;
+}
+if (state.playView === 'upgrade') {
+const nftInv = state.inventory.filter(function(i) { return i.isNft; });
+const betSum = state.inventory.filter(function(i) { return state.selectedUids.indexOf(i.uid) !== -1; }).reduce(function(s, i) { return s + i.price; }, 0);
+const targetPrice = state.targetNft ? state.targetNft.price : 0;
+const chance = (betSum > 0 && targetPrice > betSum) ? Math.min(85, Math.max(1, (betSum / targetPrice) * 85)) : 0;
+let nftListHtml = 'У вас нет NFT. Откройте кейсы!';
+if (nftInv.length > 0) {
+nftListHtml = nftInv.map(function(item) {
+const sel = state.selectedUids.indexOf(item.uid) !== -1;
+return '' +
+'' + item.icon + '' +
+'' + item.name + '' +
+'' + item.price + ' GRAM' +
+'' + (sel ? '✅ Выбрано' : 'Нажмите для ставки') + '' +
+'';
+}).join('');
+}
+const targetLabel = state.targetNft ? (state.targetNft.icon + ' ' + state.targetNft.name + ' (' + state.targetNft.price + ')') : 'Не выбрана';
+app.innerHTML =
+'← Назад в меню' +
+'' +
+'❄️ Апгрейд NFT' +
+'' +
+'🎄' +
+'' +
+'' +
+'' + chance.toFixed(1) + '%' +
+'' + (chance >= 50 ? 'Высокий шанс' : (chance > 0 ? 'Шанс апгрейда' : 'Выберите NFT')) + '' +
+'' +
+'' +
+'' +
+'' +
+'' +
+'Ставка: ' + betSum.toFixed(2) + ' GRAM' +
+'Цель: ' + targetLabel + '' +
+'' +
+'' +
+'2x' +
+'5x' +
+'10x' +
+'Цель 🎯' +
+'' +
+'' + (state.spinning ? 'Крутим...' : 'Улучшить NFT') + '' +
+'' +
+'Ваши NFT подарки (нажмите чтобы выбрать)' +
+'' + nftListHtml + '' +
+'';
+}
+}
+function toggleSelectNft(uid) {
+if (state.spinning) return;
+if (state.selectedUids.indexOf(uid) !== -1) {
+state.selectedUids = state.selectedUids.filter(function(id) { return id !== uid; });
+} else {
+state.selectedUids.push(uid);
+}
+const betSum = state.inventory.filter(function(i) { return state.selectedUids.indexOf(i.uid) !== -1; }).reduce(function(s, i) { return s + i.price; }, 0);
+if (betSum > 0 && (!state.targetNft || state.targetNft.price <= betSum)) {
+const next = NFTS.slice().reverse().find(function(n) { return n.price > betSum; });
+if (next) state.targetNft = next;
+}
+render();
+}
+function setMultiplier(mult) {
+const betSum = state.inventory.filter(function(i) { return state.selectedUids.indexOf(i.uid) !== -1; }).reduce(function(s, i) { return s + i.price; }, 0);
+if (betSum <= 0) return notify('Сначала выберите NFT подарок снизу!');
+const desired = betSum * mult;
+const validTargets = NFTS.filter(function(n) { return n.price > betSum; });
+if (!validTargets.length) return notify('Нет более дорогих NFT');
+validTargets.sort(function(a, b) { return Math.abs(a.price - desired) - Math.abs(b.price - desired); });
+state.targetNft = validTargets[0];
+render();
+}
+function openTargetPicker() {
+const betSum = state.inventory.filter(function(i) { return state.selectedUids.indexOf(i.uid) !== -1; }).reduce(function(s, i) { return s + i.price; }, 0);
+const list = NFTS.filter(function(n) { return n.price > betSum; });
+const cards = list.map(function(n) {
+return '' +
+'' + n.icon + '' +
+'' + n.name + '' +
+'' + n.price + ' GRAM' +
+'';
+}).join('');
+showModal(
+'Выберите целевой NFT' +
+'' + cards + '' +
+'Закрыть'
+);
+}
+function selectTarget(id) {
+state.targetNft = NFTS.find(function(n) { return n.id === id; });
+closeModal();
+render();
+}
+function spinUpgrade() {
+if (state.spinning) return;
+const betSum = state.inventory.filter(function(i) { return state.selectedUids.indexOf(i.uid) !== -1; }).reduce(function(s, i) { return s + i.price; }, 0);
+if (betSum <= 0) return notify('Выберите хотя бы один NFT подарок!');
+if (!state.targetNft || state.targetNft.price <= betSum) return notify('Выберите цель дороже вашей ставки!');
+const chance = Math.min(85, Math.max(1, (betSum / state.targetNft.price) * 85));
+const roll = Math.random() * 100;
+const win = roll <= chance;
+state.spinning = true;
+const stopDeg = win ? (Math.random() * (chance * 3.6)) : (chance * 3.6 + Math.random() * ((100 - chance) * 3.6));
+const targetRotation = state.wheelAngle + 1440 + (360 - stopDeg - (state.wheelAngle % 360));
+state.wheelAngle = targetRotation;
+render();
+setTimeout(function() {
+state.spinning = false;
+state.inventory = state.inventory.filter(function(i) { return state.selectedUids.indexOf(i.uid) === -1; });
+state.selectedUids = [];
+if (win) {
+state.inventory.unshift({ uid: Date.now(), name: state.targetNft.name, price: state.targetNft.price, icon: state.targetNft.icon, isNft: true });
+notify('🎉 Успех! Вы получили ' + state.targetNft.name + '!');
+} else {
+notify('❄️ Не повезло! Попробуйте ещё раз.');
+}
+saveState();
+render();
+}, 3600);
+}
+function openCaseModal(caseId) {
+const c = CASES.find(function(x) { return x.id === caseId; });
+state.activeModalCaseId = caseId;
+let btnHtml = 'Открыть за ' + c.price + ' GRAM';
+if (c.cat === 'daily') {
+const rem = getDailyRemainingMs();
+if (rem > 0) {
+btnHtml = 'Доступно через ' + formatTimeLeft(rem) + '';
+} else {
+btnHtml = 'Открыть за Бесплатно';
+}
+} else if (c.cat === 'bonus') {
+if (state.openedBonus[c.id]) btnHtml = 'Уже открыт';
+else if (state.totalDeposited < c.reqDep) btnHtml = 'Нужно депозитов: ' + c.reqDep + ' GRAM (у вас ' + state.totalDeposited + ')';
+else btnHtml = 'Открыть бонусный кейс';
+}
+const itemsHtml = c.items.map(function(it) {
+return '' +
+'' + it.icon + '' +
+'' + it.name + '' +
+'' + it.price + ' GRAM' +
+'';
+}).join('');
+showModal(
+'' +
+'' + c.icon + '' +
+'' + c.name + '' +
+btnHtml +
+'' +
+'Содержимое кейса:' +
+'' + itemsHtml + '' +
+'Закрыть'
+);
+}
+function rollCase(caseId) {
+const c = CASES.find(function(x) { return x.id === caseId; });
+if (c.cat === 'daily') {
+if (getDailyRemainingMs() > 0) return notify('Ежедневный кейс ещё на перезарядке!');
+state.dailyNextAt = Date.now() + DAILY_COOLDOWN_MS;
+} else if (c.cat === 'bonus') {
+if (state.openedBonus[c.id] || state.totalDeposited < c.reqDep) return;
+state.openedBonus[c.id] = true;
+} else {
+if (state.balance < c.price) return notify('Недостаточно GRAM! Пополните баланс.');
+state.balance -= c.price;
+}
+const prize = c.items[Math.floor(Math.random() * c.items.length)];
+const newUid = Date.now();
+if (!prize.isNft && prize.name.indexOf('GRAM') !== -1) {
+state.balance += prize.price;
+} else {
+state.inventory.unshift({ uid: newUid, name: prize.name, price: prize.price, icon: prize.icon, isNft: prize.isNft });
+}
+saveState();
+state.activeModalCaseId = null;
+showModal(
+'' +
+'ВЫ ВЫИГРАЛИ!' +
+'' + prize.icon + '' +
+'' + prize.name + '' +
+'' + prize.price + ' GRAM' +
+(prize.isNft ? 'Вывести NFT' : '') +
+'Забрать' +
+''
+);
+render();
+}
+function withdrawNft(uid) {
+notify('Подарок выводится, ожидайте!');
+}
+function sellItem(uid) {
+const idx = state.inventory.findIndex(function(i) { return i.uid === uid; });
+if (idx > -1) {
+state.balance += state.inventory[idx].price;
+state.inventory.splice(idx, 1);
+saveState();
+notify('Подарок продан за GRAM!');
+render();
+}
+}
+function openDeposit() {
+state.activeModalCaseId = null;
+showModal(
+'Пополнение баланса (до 1000 GRAM)' +
+'Способы: CryptoBot, Telegram Stars, GRAM' +
+'' +
+'' +
+'ОК' +
+'' +
+'' +
+(state.promoActive ? '✅ +15% к пополнению' : '') +
+'' +
+'' +
+'' +
+'10' +
+'50' +
+'100' +
+'1000' +
+'' +
+'💎 Оплатить через CryptoBot' +
+'⭐ Оплатить Telegram Stars' +
+'🪙 Оплатить GRAM' +
+'Отмена'
+);
+}
+function applyPromo() {
+const val = document.getElementById('promoInput').value.trim();
+const st = document.getElementById('promoStatus');
+if (val === 'STARLIGHT') {
+state.promoActive = true;
+st.style.color = '#10b981';
+st.innerText = '✅ +15% к пополнению';
+} else {
+state.promoActive = false;
+st.style.color = '#ef4444';
+st.innerText = 'Такого промокода не существует';
+}
+saveState();
+}
+function processDeposit(method) {
+const val = parseFloat(document.getElementById('depAmount').value);
+if (isNaN(val) || val <= 0) return notify('Введите корректную сумму');
+if (val > 1000) return notify('Максимум за раз: 1000 GRAM');
+const bonus = state.promoActive ? val * 0.15 : 0;
+const totalAdd = val + bonus;
+state.balance += totalAdd;
+state.totalDeposited += val;
+saveState();
+closeModal();
+render();
+notify('Пополнено через ' + method + ': +' + totalAdd.toFixed(2) + ' GRAM' + (bonus > 0 ? ' (с бонусом +15%)' : ''));
+}
+function showModal(html) {
+document.getElementById('modalBody').innerHTML = html;
+document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+state.activeModalCaseId = null;
+document.getElementById('modal').classList.remove('open');
+}
+render();
