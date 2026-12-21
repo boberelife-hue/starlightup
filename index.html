@@ -123,19 +123,19 @@ const FULL_NAME = tgUser
 const USERNAME_TEXT = tgUser && tgUser.username ? ('@' + tgUser.username) : (tgUser ? ('ID: ' + tgUser.id) : 'Гость');
 const PHOTO_URL = (tgUser && tgUser.photo_url) ? tgUser.photo_url : '';
 
-function renderAvatarHtml() {
+function getAvatarHtml() {
   const initial = (FULL_NAME[0] || 'P').toUpperCase();
   if (PHOTO_URL) {
-    return '<img src="' + PHOTO_URL + '" alt="avatar" onerror="this.parentElement.innerText=\'' + initial + '\'" />';
+    return '<img src="' + PHOTO_URL + '" alt="" onerror="this.parentElement.textContent=\'' + initial + '\'">';
   }
   return initial;
 }
 
-document.getElementById('uName').innerText = FULL_NAME;
-document.getElementById('uTag').innerText = USERNAME_TEXT;
-document.getElementById('uAvatar').innerHTML = renderAvatarHtml();
+document.getElementById('uName').textContent = FULL_NAME;
+document.getElementById('uTag').textContent = USERNAME_TEXT;
+document.getElementById('uAvatar').innerHTML = getAvatarHtml();
 
-const STORAGE_KEY = 'starlightup_save_v3_' + USER_ID;
+const STORAGE_KEY = 'starlightup_save_v4_' + USER_ID;
 const DAILY_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
 const NFTS = [
@@ -245,7 +245,7 @@ totalDeposited: 0,
 openedBonus: {},
 promoActive: false,
 dailyNextAt: 0,
-inventory: []
+inventory: new Array()
 };
 }
 const saved = loadSavedData();
@@ -257,8 +257,8 @@ totalDeposited: typeof saved.totalDeposited === 'number' ? saved.totalDeposited 
 openedBonus: saved.openedBonus || {},
 promoActive: !!saved.promoActive,
 dailyNextAt: typeof saved.dailyNextAt === 'number' ? saved.dailyNextAt : 0,
-inventory: Array.isArray(saved.inventory) ? saved.inventory : [],
-selectedUids: [],
+inventory: Array.isArray(saved.inventory) ? saved.inventory : new Array(),
+selectedUids: new Array(),
 targetNft: NFTS.find(function(x) { return x.name === 'Diamond Ring'; }),
 wheelAngle: 0,
 spinning: false,
@@ -290,28 +290,28 @@ setInterval(function() {
 const rem = getDailyRemainingMs();
 const cardBadge = document.getElementById('dailyTimerCard');
 if (cardBadge) {
-cardBadge.innerText = rem > 0 ? ('⏳ ' + formatTimeLeft(rem)) : 'Бесплатно';
+cardBadge.textContent = rem > 0 ? ('⏳ ' + formatTimeLeft(rem)) : 'Бесплатно';
 }
 const modalBtn = document.getElementById('dailyModalBtn');
 if (modalBtn && state.activeModalCaseId === 'daily') {
 if (rem > 0) {
 modalBtn.disabled = true;
-modalBtn.innerText = 'Доступно через ' + formatTimeLeft(rem);
+modalBtn.textContent = 'Доступно через ' + formatTimeLeft(rem);
 } else {
 modalBtn.disabled = false;
-modalBtn.innerText = 'Открыть за Бесплатно';
+modalBtn.textContent = 'Открыть за Бесплатно';
 }
 }
 }, 1000);
 function notify(msg) {
 const t = document.getElementById('toast');
-t.innerText = msg;
+t.textContent = msg;
 t.style.display = 'block';
 clearTimeout(window._tt);
 window._tt = setTimeout(function() { t.style.display = 'none'; }, 2600);
 }
 function updateBal() {
-document.getElementById('balText').innerText = state.balance.toFixed(2);
+document.getElementById('balText').textContent = state.balance.toFixed(2);
 }
 function setTab(tab) {
 state.tab = tab;
@@ -339,7 +339,7 @@ return '' +
 }
 app.innerHTML =
 '' +
-'' + renderAvatarHtml() + '' +
+'' + getAvatarHtml() + '' +
 '' +
 '' + FULL_NAME + '' +
 '' + USERNAME_TEXT + '' +
@@ -533,7 +533,7 @@ render();
 setTimeout(function() {
 state.spinning = false;
 state.inventory = state.inventory.filter(function(i) { return state.selectedUids.indexOf(i.uid) === -1; });
-state.selectedUids = [];
+state.selectedUids = new Array();
 if (win) {
 state.inventory.unshift({ uid: Date.now(), name: state.targetNft.name, price: state.targetNft.price, icon: state.targetNft.icon, isNft: true });
 notify('🎉 Успех! Вы получили ' + state.targetNft.name + '!');
@@ -655,11 +655,11 @@ const st = document.getElementById('promoStatus');
 if (val === 'STARLIGHT') {
 state.promoActive = true;
 st.style.color = '#10b981';
-st.innerText = '✅ +15% к пополнению';
+st.textContent = '✅ +15% к пополнению';
 } else {
 state.promoActive = false;
 st.style.color = '#ef4444';
-st.innerText = 'Такого промокода не существует';
+st.textContent = 'Такого промокода не существует';
 }
 saveState();
 }
